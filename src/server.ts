@@ -13,19 +13,18 @@ dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 const app = express();
 app.use(cookieParser());
-const PORT = process.env.PORT || 5000;
+const PORT = Number(process.env.PORT) || 5000;
 
 app.use(express.json());
-app.use("/api/auth", authRoutes);
-app.use("/api/sessions", sessionRoutes);
-app.use("/api/booking", bookingRoutes);
+app.use("/auth", authRoutes);
+app.use("/sessions", sessionRoutes);
+app.use("/booking", bookingRoutes);
+app.use("/docs", swaggerUi.serve, swaggerUi.setup(specs));
 app.get("/", (req: Request, res: Response) => {res.status(200).send("Hello Gym API");});
-app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(specs));
 const startServer = async () => {
     await connectDB();
-    app.listen(PORT, () => {
-        console.log(`Server running on http://localhost:${PORT}`);
-        console.log(`Swagger running on http://localhost:${PORT}/api-docs`);
+    app.listen(PORT, "0.0.0.0", () => {
+        console.log(`Server running on port ${PORT}`);
     });
 };
 
