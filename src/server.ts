@@ -22,10 +22,14 @@ app.use("/booking", bookingRoutes);
 app.use("/docs", swaggerUi.serve, swaggerUi.setup(specs));
 app.get("/", (req: Request, res: Response) => {res.status(200).send("Hello Gym API");});
 const startServer = async () => {
-    await connectDB();
-    app.listen(PORT, "0.0.0.0", () => {
-        console.log(`Server running on port ${PORT}`);
-    });
+    try {
+        await connectDB();
+        console.log("MongoDB connected");
+        app.listen(PORT, "0.0.0.0", () => {console.log(`Server running on port ${PORT}`);});
+    } catch (error) {
+        console.error("Server startup failed:", error);
+        process.exit(1);
+    }
 };
 
 startServer();
