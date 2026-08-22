@@ -59,10 +59,14 @@ export const updateSession = async (req: Request,res: Response) => {
         const { title, startTime, endTime, capacity } = req.body;
         if (capacity !== undefined && (!Number.isInteger(capacity) || capacity <= 0))
             return res.status(400).json({message: "Capacity must be a positive integer"});
-        if (title !== undefined) session.title = title;
-        if (startTime !== undefined) session.startTime = new Date(startTime);
-        if (endTime !== undefined) session.endTime = new Date(endTime);
-        if (capacity !== undefined) session.capacity = capacity;
+        if (title !== undefined) 
+            session.title = title;
+        if (startTime !== undefined) 
+            session.startTime = new Date(startTime);
+        if (endTime !== undefined) 
+            session.endTime = new Date(endTime);
+        if (capacity !== undefined) 
+            session.capacity = capacity;
         await session.save();
         res.status(200).json({message: "Session updated successfully",session});
     } catch (error) {

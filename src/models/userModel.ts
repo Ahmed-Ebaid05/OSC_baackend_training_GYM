@@ -19,11 +19,9 @@ import mongoose from "mongoose";
  *           description: Full name of the user
  *         email:
  *           type: string
- *           format: email
  *           description: User email address
  *         password:
  *           type: string
- *           format: password
  *           description: User password
  *         role:
  *           type: string

@@ -23,11 +23,9 @@ import mongoose from "mongoose";
  *           description: ID of the trainer who owns the session
  *         startTime:
  *           type: string
- *           format: date-time
  *           description: Start date and time of the session
  *         endTime:
  *           type: string
- *           format: date-time
  *           description: End date and time of the session
  *         capacity:
  *           type: integer

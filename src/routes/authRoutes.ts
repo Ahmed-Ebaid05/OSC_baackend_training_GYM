@@ -5,7 +5,7 @@ import {validateRegister} from '../middlewares/validationMiddleware.js'
 const router = express.Router();
 /**
  * @swagger
- * /api/auth/register:
+ * /auth/register:
  *   post:
  *     summary: Register a new user
  *     description: Create a new user account
@@ -24,14 +24,12 @@ const router = express.Router();
  *             properties:
  *               name:
  *                 type: string
- *                 example: Hassan Tamer
+ *                 example: Ahmed Ebaid
  *               email:
  *                 type: string
- *                 format: email
- *                 example: hassan@example.com
+ *                 example: ahmed@example.com
  *               password:
  *                 type: string
- *                 format: password
  *                 example: Password123
  *     responses:
  *       201:
@@ -44,7 +42,7 @@ const router = express.Router();
 router.post("/register", validateRegister, register);
 /**
  * @swagger
- * /api/auth/login:
+ * /auth/login:
  *   post:
  *     summary: Login user
  *     description: Authenticate user and return an authentication token
@@ -62,11 +60,9 @@ router.post("/register", validateRegister, register);
  *             properties:
  *               email:
  *                 type: string
- *                 format: email
  *                 example: hassan@example.com
  *               password:
  *                 type: string
- *                 format: password
  *                 example: Password123
  *     responses:
  *       200:

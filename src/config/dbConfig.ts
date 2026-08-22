@@ -6,9 +6,7 @@ const connectDB = async () => {
         if (!MONGODB_URI) {
             throw new Error("MONGODB_URI is not defined");
         }
-
         await mongoose.connect(MONGODB_URI);
-
         console.log("Mongo DB connected successfully");
     } catch (e) {
         console.log("Mongo DB connection failed:", e);

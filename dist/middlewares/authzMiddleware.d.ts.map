@@ -1,0 +1,1 @@
+{"version":3,"file":"authzMiddleware.d.ts","sourceRoot":"","sources":["../../src/middlewares/authzMiddleware.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,OAAO,EAAE,QAAQ,EAAE,YAAY,EAAE,MAAM,SAAS,CAAC;AAE/D,QAAA,MAAM,eAAe,SAAU,QAAQ,GAAG,SAAS,WAClC,OAAO,OAAO,QAAQ,QAAQ,YAAY,mDAQ1D,CAAC;eAEa,eAAe"}

@@ -1,6 +1,6 @@
 import express from "express";
 
-import authMiddleware from "../middlewares/authMiddleware.js";
+import authMiddleware from "../middlewares/authcMiddleware.js";
 import roleMiddleware from "../middlewares/authzMiddleware.js";
 
 import {
@@ -279,13 +279,11 @@ router.put("/:id",authMiddleware,roleMiddleware("trainer"),updateSession);
 
 /**
  * @swagger
- * /api/sessions/{id}:
+ * /sessions/{id}:
  *   delete:
  *     tags:
  *       - Class Sessions
  *     summary: Delete a class session
- *     security:
- *       - bearerAuth: []
  *     parameters:
  *       - in: path
  *         name: id

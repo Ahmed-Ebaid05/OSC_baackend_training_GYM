@@ -1,5 +1,5 @@
 import express from "express";
-import authMiddleware from "../middlewares/authMiddleware.js";
+import authMiddleware from "../middlewares/authcMiddleware.js";
 import roleMiddleware from "../middlewares/authzMiddleware.js";
 import {createBooking,getMyBookings,cancelBooking} from "../controllers/bookingController.js";
 
@@ -7,14 +7,12 @@ const router = express.Router();
 
 /**
  * @swagger
- * /api/bookings:
+ * /bookings:
  *   post:
  *     summary: Create a new booking
  *     description: Allows a member to book a class session.
  *     tags:
  *       - Bookings
- *     security:
- *       - bearerAuth: []
  *     requestBody:
  *       required: true
  *       content:
@@ -45,14 +43,12 @@ router.post("/",authMiddleware,roleMiddleware("member"),createBooking);
 
 /**
  * @swagger
- * /api/bookings/my:
+ * /bookings/my:
  *   get:
  *     summary: Get my bookings
  *     description: Get all bookings made by the currently authenticated member.
  *     tags:
  *       - Bookings
- *     security:
- *       - bearerAuth: []
  *     responses:
  *       200:
  *         description: Bookings retrieved successfully
@@ -65,14 +61,12 @@ router.get("/my",authMiddleware,roleMiddleware("member"),getMyBookings);
 
 /**
  * @swagger
- * /api/bookings/{id}/cancel:
+ * /bookings/{id}/cancel:
  *   patch:
  *     summary: Cancel a booking
  *     description: Cancel an existing booking made by the authenticated member.
  *     tags:
  *       - Bookings
- *     security:
- *       - bearerAuth: []
  *     parameters:
  *       - in: path
  *         name: id

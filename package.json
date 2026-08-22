@@ -4,9 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "npx tsx src/server.ts",
+    "dev": "tsx src/server.ts",
     "build": "tsc",
-    "start": "npm run build && node dist/server.js"
+    "start": "node dist/server.js"
   },
   "keywords": [],
   "author": "",

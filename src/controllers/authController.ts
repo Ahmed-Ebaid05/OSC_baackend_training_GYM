@@ -9,9 +9,8 @@ export const register = async (req: Request, res: Response) => {
         if (!fullName || !email || !password)
             return res.status(400).json({message: "invalid data"});
         const existingUser = await User.findOne({ email });
-        if (existingUser) {
+        if (existingUser)
             return res.status(409).json({message: "Email already exists"});
-        }
         const hashedPassword = await bcrypt.hash(password, 10);
         const user = await User.create({fullName,email,password: hashedPassword,role: role || "member"});
         return res.status(201).json({
@@ -43,7 +42,7 @@ export const login = async (req: Request, res: Response) => {
             {expiresIn: "1d"}
         );
 
-        res.cookie("token", token, {httpOnly: true,secure: process.env.NODE_ENV === "production",sameSite: "lax",maxAge: 24 * 60 * 60 * 1000});
+        res.cookie("token", token, {httpOnly: true,secure: process.env.NODE_ENV === "production",maxAge: 24 * 60 * 60 * 1000});
         return res.status(200).json({
             message: "Login successful",
             user: {id: user._id,fullName: user.fullName,email: user.email,role: user.role}

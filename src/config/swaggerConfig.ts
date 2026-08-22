@@ -7,8 +7,7 @@ const swaggerOptions: swaggerJsdoc.Options = {
         info: {
             title: "Gym Booking API",
             version: "1.0.0",
-            description:
-                "API for managing gym class sessions and member bookings",
+            description: "API for managing gym class sessions and member bookings",
         },
 
         servers: [
