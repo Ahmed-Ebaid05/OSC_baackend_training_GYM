@@ -19,7 +19,7 @@ const router = express.Router();
 
 /**
  * @swagger
- * /api/sessions:
+ * /sessions:
  *   get:
  *     tags:
  *       - Class Sessions
@@ -45,7 +45,7 @@ router.get("/", getSessions);
 
 /**
  * @swagger
- * /api/sessions/search/title:
+ * /sessions/search/title:
  *   get:
  *     tags:
  *       - Class Sessions
@@ -81,7 +81,7 @@ router.get("/search/title", searchByTitle);
 
 /**
  * @swagger
- * /api/sessions/search/trainer:
+ * /sessions/search/trainer:
  *   get:
  *     tags:
  *       - Class Sessions
@@ -117,7 +117,7 @@ router.get("/search/trainer", searchByTrainerName);
 
 /**
  * @swagger
- * /api/sessions/search/availability:
+ * /sessions/search/availability:
  *   get:
  *     tags:
  *       - Class Sessions
@@ -144,7 +144,7 @@ router.get("/search/availability", filterByAvailability);
 
 /**
  * @swagger
- * /api/sessions/my-bookings:
+ * /sessions/my-bookings:
  *   get:
  *     tags:
  *       - Class Sessions
@@ -176,7 +176,7 @@ router.get("/my-bookings",authMiddleware,roleMiddleware("trainer"),getMySessionB
 
 /**
  * @swagger
- * /api/sessions/{id}:
+ * /sessions/{id}:
  *   get:
  *     tags:
  *       - Class Sessions
@@ -204,7 +204,7 @@ router.get("/:id", getSessionById);
 
 /**
  * @swagger
- * /api/sessions:
+ * /sessions:
  *   post:
  *     tags:
  *       - Class Sessions
@@ -237,7 +237,7 @@ router.post("/",authMiddleware,roleMiddleware("trainer"),createSession);
 
 /**
  * @swagger
- * /api/sessions/{id}:
+ * /sessions/{id}:
  *   put:
  *     tags:
  *       - Class Sessions
