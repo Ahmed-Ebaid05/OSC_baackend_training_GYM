@@ -24,10 +24,6 @@ const swaggerOptions: swaggerJsdoc.Options = {
                 description: "Authentication endpoints",
             },
             {
-                name: "Users",
-                description: "User Authentication",
-            },
-            {
                 name: "Class Sessions",
                 description: "Gym class session endpoints",
             },
